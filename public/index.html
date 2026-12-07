@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TokenPulse — Instant Solana Token Safety &amp; Exit-Liquidity Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="brand">
+      <div class="dot">TP</div>
+      <div>
+        <div class="title">TokenPulse <span class="tag">CONSUMER</span></div>
+        <div class="sub">Check any Solana token before you buy &middot; 2-second safety &amp; exit card</div>
+      </div>
+    </div>
+    <div class="nav-right">
+      <span id="tierPill" class="pill">CoinGecko API</span>
+      <button id="walletBtn" class="btn btn-dark">Connect Phantom</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero-card">
+      <h1>Before you ape on Solana, check the pulse.</h1>
+      <p class="lead">Paste any Solana token mint or search by ticker. TokenPulse verifies live <strong>Mint &amp; Freeze Authority</strong> and <strong>Top-10 Whale Concentration</strong> on Solana mainnet, paired with live <strong>CoinGecko Onchain</strong> liquidity, buy/sell pressure, and exit slippage.</p>
+      <div class="search-bar">
+        <input id="queryInput" class="input" type="text" placeholder="Paste Solana mint address or search (e.g. BONK, WIF, JUP, POPCAT)…" />
+        <button id="checkBtn" class="btn btn-primary">Check Token</button>
+      </div>
+      <div class="quick-row">
+        <span>Quick Scan:</span>
+        <button class="chip" data-mint="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN">JUP</button>
+        <button class="chip" data-mint="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</button>
+        <button class="chip" data-mint="EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm">WIF</button>
+        <button class="chip" data-mint="4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R">RAY</button>
+        <button class="chip" data-mint="jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL">JTO</button>
+      </div>
+      <div id="searchResults" class="search-dropdown hidden"></div>
+    </section>
+
+    <div id="statusBox" class="status hidden"></div>
+
+    <!-- HEALTH CARD RESULT -->
+    <section id="reportSection" class="hidden">
+      <div class="score-hero">
+        <div class="score-left">
+          <div id="scoreRing" class="score-ring">0</div>
+          <div>
+            <div id="tokTitle" class="tok-title">—</div>
+            <div id="tokPrice" class="tok-price mono">$0.00</div>
+            <div id="verdictBadge" class="verdict-badge">—</div>
+          </div>
+        </div>
+        <div class="score-actions">
+          <a id="jupLink" class="btn btn-primary" href="#" target="_blank" rel="noopener">Swap on Jupiter &rarr;</a>
+          <button id="copyCardBtn" class="btn btn-dark">Copy Verdict Summary</button>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="stat-card">
+          <div class="label">Total On-Chain Liquidity</div>
+          <div id="stLiq" class="val mono">$0</div>
+          <div id="stVol" class="hint">24h Vol: $0</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">24h Buy vs. Sell Pressure</div>
+          <div id="stBuyRatio" class="val mono">50% Buys</div>
+          <div class="bar-track"><div id="buyBar" class="bar-fill" style="width:50%"></div></div>
+          <div id="stTxCount" class="hint">0 buys / 0 sells</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Top-10 Holder Share</div>
+          <div id="stTop10" class="val mono">—</div>
+          <div class="hint">Live Solana mainnet RPC</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Exit Slippage Reality</div>
+          <div id="stExit5k" class="val mono">—</div>
+          <div id="stExit500" class="hint">$500 sell: —</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>Plain-English Safety Checklist</h3>
+          <div id="flagsList" class="flags-list"></div>
+        </div>
+        <div class="panel">
+          <h3>Active Solana DEX Pools (CoinGecko Onchain)</h3>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead><tr><th>Pool</th><th>DEX</th><th>Liquidity</th><th>24h Vol</th><th>24h %</th></tr></thead>
+              <tbody id="poolsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRENDING SOLANA POOLS FEED -->
+    <section class="panel" style="margin-top:20px;">
+      <div class="panel-head">
+        <h3>Trending on Solana Right Now — Click any token to run instant safety scan</h3>
+        <span class="muted">Live from CoinGecko Onchain API</span>
+      </div>
+      <div id="trendingGrid" class="trending-grid">Loading live Solana trending pools…</div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Built for the <strong>Long Tail: CoinGecko API &times; Superteam Solana Hackathon</strong> (Consumer Apps Track) &middot;
+    Data powered by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a>.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
